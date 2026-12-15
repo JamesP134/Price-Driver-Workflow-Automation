@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@page {
+  size: letter;
+  margin: 0.75in 1in;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10pt;
+  color: #1a1a1a;
+  line-height: 1.55;
+}
+
+/* ── Header ── */
+.report-header {
+  background: #1a2744;
+  color: #ffffff;
+  padding: 22px 26px 18px;
+  margin-bottom: 26px;
+}
+
+.header-ticker {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 26pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.header-company {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  color: #8faabf;
+  margin-top: 3px;
+}
+
+.header-title {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #b8cfe0;
+  margin-top: 14px;
+}
+
+.header-meta {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 7.5pt;
+  color: #607d96;
+  margin-top: 5px;
+}
+
+/* ── Section headings ── */
+h2 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #1a2744;
+  border-bottom: 1.5px solid #1a2744;
+  padding-bottom: 4px;
+  margin-top: 26px;
+  margin-bottom: 12px;
+}
+
+/* ── Executive summary ── */
+.executive-summary p {
+  font-size: 11pt;
+  line-height: 1.65;
+  color: #222;
+}
+
+/* ── Driver blocks ── */
+.driver {
+  margin-bottom: 26px;
+  page-break-inside: avoid;
+}
+
+.driver-heading {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #1a2744;
+  margin-bottom: 2px;
+}
+
+.driver-freq {
+  font-weight: 400;
+  color: #5a7a96;
+  font-size: 9.5pt;
+}
+
+.driver-description {
+  font-size: 9pt;
+  color: #444;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+}
+
+thead tr {
+  background: #2d3f5e;
+  color: #ffffff;
+}
+
+thead th {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 7pt;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 8px;
+  text-align: left;
+  color: #ffffff !important;
+}
+
+tbody tr:nth-child(even) {
+  background: #f2f5f9;
+}
+
+tbody td {
+  padding: 7px 8px;
+  vertical-align: top;
+  border-bottom: 1px solid #dde2ea;
+}
+
+.col-date {
+  white-space: nowrap;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #444;
+  width: 82px;
+}
+
+.col-return {
+  white-space: nowrap;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  width: 58px;
+}
+
+.positive { color: #156130; }
+.negative { color: #991a1a; }
+
+.event-headline {
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #1a1a1a;
+}
+
+.event-details {
+  color: #4a4a4a;
+  font-size: 8pt;
+  line-height: 1.4;
+}
+
+/* ── Appendix ── */
+.appendix {
+  break-before: page;
+}
+
+.col-category {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #2d3f5e;
+  width: 140px;
+}
+
+.col-headline {
+  color: #222;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0;
+  padding: 0 32px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ── Header ── -->
+<div class="report-header">
+  <div class="header-ticker">{{ synthesis.ticker }}</div>
+  <div class="header-company">{{ synthesis.company_name }}</div>
+  <div class="header-title">Price Driver Analysis</div>
+  <div class="header-meta">Generated {{ generated_date }}&nbsp;&nbsp;·&nbsp;&nbsp;Period: {{ synthesis.period }}&nbsp;&nbsp;·&nbsp;&nbsp;{{ synthesis.total_significant_moves }} significant moves analyzed</div>
+</div>
+
+<!-- ── Executive Summary ── -->
+<h2>Executive Summary</h2>
+<div class="executive-summary">
+  <p>{{ synthesis.executive_summary }}</p>
+</div>
+
+<!-- ── Driver Rankings ── -->
+<h2>Price Driver Rankings</h2>
+
+{% for driver in synthesis.drivers %}
+<div class="driver">
+  <div class="driver-heading">
+    {{ driver.rank }}. {{ driver.category }}&ensp;<span class="driver-freq">— {{ driver.event_count }} of {{ synthesis.total_significant_moves }} events</span>
+  </div>
+  <div class="driver-description">{{ driver.description }}</div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-date">Date</th>
+        <th class="col-return">Return</th>
+        <th>What Happened</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ex in driver.examples %}
+      <tr>
+        <td class="col-date">{{ ex.date }}</td>
+        <td class="col-return {{ 'positive' if ex.return_pct > 0 else 'negative' }}">{{ '%+.2f' % ex.return_pct }}%</td>
+        <td>
+          <div class="event-headline">{{ ex.headline }}</div>
+          <div class="event-details">{{ ex.details }}</div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endfor %}
+
+<!-- ── Appendix ── -->
+<div class="appendix">
+<h2>Appendix — All Significant Moves (chronological)</h2>
+<table>
+  <thead>
+    <tr>
+      <th class="col-date">Date</th>
+      <th class="col-return">Return</th>
+      <th class="col-category">Driver Category</th>
+      <th class="col-headline">Headline</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in appendix %}
+    <tr>
+      <td class="col-date">{{ row.date }}</td>
+      <td class="col-return {{ 'positive' if row.return_pct > 0 else 'negative' }}">{{ '%+.2f' % row.return_pct }}%</td>
+      <td class="col-category">{{ row.driver_category }}</td>
+      <td class="col-headline">{{ row.headline }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+</div>
+</body>
+</html>

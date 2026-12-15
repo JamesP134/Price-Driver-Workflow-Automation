@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@page {
+  size: letter;
+  margin: 0.75in 1in;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10pt;
+  color: #1a1a1a;
+  line-height: 1.55;
+}
+
+/* ── Header ── */
+.report-header {
+  background: #1a2744;
+  color: #ffffff;
+  padding: 22px 26px 18px;
+  margin-bottom: 26px;
+  margin-left: -24px;
+  margin-right: -24px;
+}
+
+.header-ticker {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 26pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.header-company {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  color: #8faabf;
+  margin-top: 3px;
+}
+
+.header-title {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #b8cfe0;
+  margin-top: 14px;
+}
+
+.header-meta {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 7.5pt;
+  color: #607d96;
+  margin-top: 5px;
+}
+
+/* ── Section headings ── */
+h2 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #1a2744;
+  border-bottom: 1.5px solid #1a2744;
+  padding-bottom: 4px;
+  margin-top: 26px;
+  margin-bottom: 12px;
+}
+
+/* ── Executive summary ── */
+.executive-summary p {
+  font-size: 11pt;
+  line-height: 1.65;
+  color: #222;
+}
+
+/* ── Driver blocks ── */
+.driver {
+  margin-bottom: 26px;
+  page-break-inside: avoid;
+}
+
+.driver-heading {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #1a2744;
+  margin-bottom: 2px;
+}
+
+.driver-freq {
+  font-weight: 400;
+  color: #5a7a96;
+  font-size: 9.5pt;
+}
+
+.driver-description {
+  font-size: 9pt;
+  color: #444;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+}
+
+thead tr {
+  background: #2d3f5e;
+  color: #ffffff;
+}
+
+thead th {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 7pt;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 8px;
+  text-align: left;
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background: #f2f5f9;
+}
+
+tbody td {
+  padding: 7px 8px;
+  vertical-align: top;
+  border-bottom: 1px solid #dde2ea;
+}
+
+.col-date {
+  white-space: nowrap;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #444;
+  width: 82px;
+}
+
+.col-return {
+  white-space: nowrap;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  width: 58px;
+}
+
+.positive { color: #156130; }
+.negative { color: #991a1a; }
+
+.event-headline {
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #1a1a1a;
+}
+
+.event-details {
+  color: #4a4a4a;
+  font-size: 8pt;
+  line-height: 1.4;
+}
+
+/* ── Appendix ── */
+.appendix {
+  break-before: page;
+}
+
+.col-category {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #2d3f5e;
+  width: 140px;
+}
+
+.col-headline {
+  color: #222;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ── Header ── -->
+<div class="report-header">
+  <div class="header-ticker">BUR</div>
+  <div class="header-company">Burford Capital Limited</div>
+  <div class="header-title">Price Driver Analysis</div>
+  <div class="header-meta">Generated June 12, 2026&nbsp;&nbsp;·&nbsp;&nbsp;Period: 2023-09-08 to 2026-03-27&nbsp;&nbsp;·&nbsp;&nbsp;9 significant moves analyzed</div>
+</div>
+
+<!-- ── Executive Summary ── -->
+<h2>Executive Summary</h2>
+<div class="executive-summary">
+  <p>Burford Capital is overwhelmingly a single-case stock: the YPF/Argentina litigation — at its peak a ~$16 billion judgment with Burford entitled to roughly 35% of proceeds — has accounted for the most violent price swings in both directions, dwarfing all other drivers. Earnings releases matter to the extent they reflect fair-value adjustments on the litigation portfolio, but consensus misses are themselves often a symptom of YPF-related uncertainty rather than an independent fundamental problem. Broad macro moves (tariff shocks, market rallies) can drive mid-single-digit daily swings, but they are transient noise relative to the binary, ten-figure litigation outcomes that truly define the stock's long-term value.</p>
+</div>
+
+<!-- ── Driver Rankings ── -->
+<h2>Price Driver Rankings</h2>
+
+
+<div class="driver">
+  <div class="driver-heading">
+    1. YPF/Argentina litigation outcomes and appellate uncertainty&ensp;<span class="driver-freq">— 4 of 9 events</span>
+  </div>
+  <div class="driver-description">The YPF case against Argentina is Burford's single most valuable asset and the dominant driver of the stock. Favorable rulings, adverse reversals, and even oral argument tone have each produced double-digit single-day moves, reflecting the binary, asymmetric nature of a potential ten-figure recovery versus complete loss.</div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-date">Date</th>
+        <th class="col-return">Return</th>
+        <th>What Happened</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="col-date">2026-03-27</td>
+        <td class="col-return negative">-47.13%</td>
+        <td>
+          <div class="event-headline">Second Circuit overturned the $16.1 billion YPF judgment, wiping out Burford's most valuable litigation asset.</div>
+          <div class="event-details">The U.S. Court of Appeals for the Second Circuit issued a 2-1 ruling reversing the district court's $16.1 billion judgment, holding that Argentina's breach-of-contract obligations to minority shareholders were 'not cognizable' given the sovereign nature of the expropriation. Burford shares lost nearly half their value in a single session, trading halted multiple times and settling near $4.14. The company subsequently recognized a ~$2.4 billion non-cash write-down of YPF-related assets, collapsing shareholder equity from $2.45 billion to $828 million.</div>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="col-date">2023-09-08</td>
+        <td class="col-return positive">+14.71%</td>
+        <td>
+          <div class="event-headline">A U.S. federal court issued a landmark ~$16 billion damages ruling against Argentina in the YPF case, a litigation asset funded by Burford Capital.</div>
+          <div class="event-details">The U.S. District Court for the Southern District of New York ruled in the plaintiffs' favor, awarding approximately $14.3 billion for Petersen and $1.7 billion for Eton Park — roughly $16 billion in total — with pre-judgment interest running from May 2012 at 8% simple. Burford issued a formal statement the same day, and investors sharply repriced the potential value of its YPF-related assets, which had already contributed $185 million of the $423 million increase in Burford's capital provision asset fair value in H1 2023. The stock surged ~14.7% as market participants recognized the magnitude of Burford's entitlement to approximately 35% of any eventual recovery.</div>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="col-date">2025-10-30</td>
+        <td class="col-return negative">-6.16%</td>
+        <td>
+          <div class="event-headline">BUR shares extended losses after the Second Circuit panel signaled deep skepticism about the YPF judgment during oral arguments the prior day.</div>
+          <div class="event-details">On October 29, 2025, Circuit Judge Denny Chin remarked during oral argument that the case had 'a feel like this should have been in Argentina,' casting serious doubt on U.S. court jurisdiction over the $16.1 billion judgment. The hostile appellate tone triggered an intraday sell-off of as much as 15% on October 29, with residual pressure carrying into October 30. This two-day episode directly foreshadowed the eventual Second Circuit reversal in March 2026, illustrating how even oral argument tone — with no binding ruling — can materially reprice the stock.</div>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+<div class="driver">
+  <div class="driver-heading">
+    2. Earnings miss / revenue and EPS shortfall&ensp;<span class="driver-freq">— 2 of 9 events</span>
+  </div>
+  <div class="driver-description">Burford's reported earnings are highly volatile because revenue recognition depends on fair-value marks and realized exits across a lumpy litigation portfolio. Significant consensus misses on both EPS and revenue have triggered sharp single-day declines, often reflecting extended case durations or unfavorable portfolio fair-value adjustments rather than structural business deterioration.</div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-date">Date</th>
+        <th class="col-return">Return</th>
+        <th>What Happened</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="col-date">2026-02-26</td>
+        <td class="col-return negative">-11.06%</td>
+        <td>
+          <div class="event-headline">Burford reported Q4 2025 EPS of -$0.17 versus consensus of +$0.38 and revenue of $48.78 million versus consensus of $168.30 million.</div>
+          <div class="event-details">The -$0.54 EPS miss (-144% relative to consensus) and a revenue shortfall of roughly $120 million sent shares to a new 52-week low of $8.12, down from a prior close of $9.58, on heavy volume of approximately 790,920 shares. CEO Christopher Bogart attributed the miss to 'extended case durations and other unrealized fair value adjustments,' even as new business commitments rose 39% in 2025. The result underscored how Burford's reported financials can diverge dramatically from Street estimates in any given quarter due to the inherent timing unpredictability of litigation resolutions.</div>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="col-date">2025-03-03</td>
+        <td class="col-return negative">-8.40%</td>
+        <td>
+          <div class="event-headline">Burford reported Q4 2024 EPS of -$0.06 versus consensus of $0.55 and revenue of $65.69 million versus consensus of $249.61 million.</div>
+          <div class="event-details">The Q4 2024 miss was similarly severe, with EPS missing by approximately $0.61 and revenue falling nearly $184 million short of analyst forecasts. Shares fell ~6.92% in pre-market trading before extending losses to -8.40% on the day. The back-to-back earnings misses in early 2025 and early 2026 highlight a recurring pattern: Street models struggle to forecast the timing of case resolutions, making quarterly beats and misses nearly binary events.</div>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+<div class="driver">
+  <div class="driver-heading">
+    3. Broad macro / market-wide tariff-driven moves&ensp;<span class="driver-freq">— 3 of 9 events</span>
+  </div>
+  <div class="driver-description">Despite having virtually no direct exposure to trade policy, Burford is not immune to market-wide panic or euphoria. The stock moved broadly in line with the S&P 500 during the April 2025 tariff shock and the subsequent 90-day pause rally, confirming that in extreme macro environments, even idiosyncratic litigation finance names are swept along by systematic risk-off and risk-on flows.</div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-date">Date</th>
+        <th class="col-return">Return</th>
+        <th>What Happened</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="col-date">2025-04-09</td>
+        <td class="col-return positive">+9.71%</td>
+        <td>
+          <div class="event-headline">BUR surged ~9.7% as global equities posted historic gains after President Trump announced a 90-day pause on most reciprocal tariffs.</div>
+          <div class="event-details">The S&P 500 rose 9.5% — its best single day since October 2008 — and 98% of S&P 500 constituents rallied after Trump authorized a pause on reciprocal tariffs for most trading partners. BUR's ~9.71% gain was broadly in line with the market surge and was not driven by any company-specific news, earnings release, or analyst action. The episode illustrates that in extreme risk-on environments, Burford participates in the broad tape despite having no operational sensitivity to tariff policy.</div>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="col-date">2025-04-04</td>
+        <td class="col-return negative">-6.58%</td>
+        <td>
+          <div class="event-headline">BUR fell ~6.6% as global markets collapsed on China's retaliatory tariffs following Trump's 'Liberation Day' announcement.</div>
+          <div class="event-details">April 4, 2025 was the second consecutive day of market carnage triggered by China's announcement of 34% retaliatory tariffs on all U.S. goods; the S&P 500 fell 5.97% and the Dow plunged 2,231 points. BUR's decline was broadly in line with — and slightly worse than — the broader index, with no Burford-specific news on the day. Greenhaven Road Capital later noted that 'Burford finances litigation and there are virtually no tariff impacts on the company,' confirming the move was macro-driven panic selling with no fundamental read-through.</div>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="col-date">2025-04-03</td>
+        <td class="col-return negative">-6.38%</td>
+        <td>
+          <div class="event-headline">BUR fell ~6.4% as Trump's 'Liberation Day' tariff shock cratered global equities on the same day Burford held its 2025 Investor Day.</div>
+          <div class="event-details">Burford coincidentally hosted its 2025 Investor Day in New York City on April 3, featuring a comprehensive strategic update including details on the pending YPF appeal, but the event produced no positive surprise capable of offsetting the macro-driven risk-off environment. The S&P 500 lost more than 12% over the seven days following the April 2 tariff announcement, and BUR's Investor Day — while informationally rich — lacked a near-term collection catalyst to anchor buyers. The juxtaposition of a company-specific positive event and a macro-driven selloff resulting in a -6.4% day underscores how dominant systematic flows can be relative to fundamental news in stress periods.</div>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ── Appendix ── -->
+<div class="appendix">
+<h2>Appendix — All Significant Moves (chronological)</h2>
+<table>
+  <thead>
+    <tr>
+      <th class="col-date">Date</th>
+      <th class="col-return">Return</th>
+      <th class="col-category">Driver Category</th>
+      <th class="col-headline">Headline</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      <td class="col-date">2023-09-08</td>
+      <td class="col-return positive">+14.71%</td>
+      <td class="col-category">Favorable litigation damages ruling</td>
+      <td class="col-headline">A U.S. federal court issued a landmark ~$16 billion damages ruling against Argentina in the YPF case, a litigation asset funded by Burford Capital.</td>
+    </tr>
+    
+    <tr>
+      <td class="col-date">2025-03-03</td>
+      <td class="col-return negative">-8.40%</td>
+      <td class="col-category">Earnings miss (EPS & revenue)</td>
+      <td class="col-headline">Burford Capital reported Q4 2024 results on March 3, 2025, posting a significant miss on both EPS and revenue versus analyst forecasts.</td>
+    </tr>
+    
+    <tr>
+      <td class="col-date">2025-04-03</td>
+      <td class="col-return negative">-6.38%</td>
+      <td class="col-category">broad market tariff selloff + investor day disappointment</td>
+      <td class="col-headline">BUR fell ~6.4% as Trump's 'Liberation Day' tariff shock cratered global equities on the same day Burford held its 2025 Investor Day, providing no positive catalyst to offset the macro panic.</td>
+    </tr>
+    
+    <tr>
+      <td class="col-date">2025-04-04</td>
+      <td class="col-return negative">-6.58%</td>
+      <td class="col-category">Broad market tariff-driven selloff</td>
+      <td class="col-headline">BUR fell ~6.6% as global markets collapsed on China's retaliatory tariffs following Trump's 'Liberation Day' sweeping tariff announcement.</td>
+    </tr>
+    
+    <tr>
+      <td class="col-date">2025-04-09</td>
+      <td class="col-return positive">+9.71%</td>
+      <td class="col-category">broad market rally on tariff pause</td>
+      <td class="col-headline">BUR surged ~9.7% as the entire U.S. stock market posted historic gains after President Trump announced a 90-day pause on most reciprocal tariffs.</td>
+    </tr>
+    
+    <tr>
+      <td class="col-date">2025-10-29</td>
+      <td class="col-return negative">-9.45%</td>
+      <td class="col-category">YPF appeal oral argument / litigation outcome uncertainty</td>
+      <td class="col-headline">Burford Capital shares fell sharply as Argentina's Second Circuit appeal of the $16 billion YPF judgment was heard in oral argument, spooking investors over the case's uncertain outcome.</td>
+    </tr>
+    
+    <tr>
+      <td class="col-date">2025-10-30</td>
+      <td class="col-return negative">-6.16%</td>
+      <td class="col-category">Adverse appellate court ruling (YPF/Argentina litigation)</td>
+      <td class="col-headline">BUR shares fell sharply after a U.S. appeals court signaled it might overturn the $16.1 billion YPF judgment against Argentina during oral arguments on October 29, 2025.</td>
+    </tr>
+    
+    <tr>
+      <td class="col-date">2026-02-26</td>
+      <td class="col-return negative">-11.06%</td>
+      <td class="col-category">Earnings miss / revenue shortfall</td>
+      <td class="col-headline">Burford Capital reported a steep Q4 2025 earnings miss on February 26, 2026, with EPS of -$0.17 versus the consensus estimate of +$0.38, sending shares to a new 52-week low.</td>
+    </tr>
+    
+    <tr>
+      <td class="col-date">2026-03-27</td>
+      <td class="col-return negative">-47.13%</td>
+      <td class="col-category">Adverse appellate court ruling</td>
+      <td class="col-headline">U.S. Second Circuit Court of Appeals overturned the $16.1 billion YPF judgment against Argentina, wiping out Burford Capital's most valuable litigation asset.</td>
+    </tr>
+    
+  </tbody>
+</table>
+</div>
+
+</div>
+</body>
+</html>

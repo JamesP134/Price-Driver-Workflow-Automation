@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
+
+# macOS
+.DS_Store
+
+# Generated reports (see examples/ for a sample)
+output/*
+!output/.gitkeep
